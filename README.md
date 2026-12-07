@@ -38,6 +38,10 @@ scripts/prep-photos.sh 2026 japan ~/Pictures/japan/*.jpg
 
 **Starting a new year:** copy `public/wrapped/2026/` to `public/wrapped/2027/`, replace `2026` in its `index.html`, clear out `data.js`, delete the old images, and add an entry to `years.js`.
 
+## Design
+
+Visual design principles for new pages and sections are in [DESIGN.md](DESIGN.md).
+
 ## Font
 
 [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans)
