@@ -202,7 +202,12 @@
     if (!trips.length) return null;
 
     var countries = {};
-    trips.forEach(function (t) { if (t.country) countries[t.country.toLowerCase()] = 1; });
+    // `country` may be one name or a list; each distinct country counts once.
+    trips.forEach(function (t) {
+      [].concat(t.country || []).forEach(function (c) {
+        if (c) countries[String(c).trim().toLowerCase()] = 1;
+      });
+    });
     var nCountries = Object.keys(countries).length;
     var count = plural(trips.length, 'trip') +
                 (nCountries ? ' · ' + plural(nCountries, 'country', 'countries') : '');

@@ -91,7 +91,9 @@ window.WRAPPED = {
 
   // ── Trips ─────────────────────────────────────────────────────────
   // dates:      free text shown as-is, e.g. 'Mar 12–19'
-  // country:    used for the "N countries" count (optional)
+  // country:    a name, or a list for multi-country trips, e.g.
+  //             ['France', 'Italy']. Only feeds the "N countries" count;
+  //             each country is counted once across all trips (optional)
   // activities: short chips (optional)
   // photos:     3–6 recommended. src = full size, thumb = grid size
   //             (thumb defaults to src). alt is required; caption optional.
@@ -99,7 +101,7 @@ window.WRAPPED = {
     {
       title: 'PLACEHOLDER: Spring getaway',
       place: 'City, Country',
-      country: 'Japan',
+      country: ['Japan', 'South Korea'],
       dates: 'Apr 3–12',
       summary: 'A few sentences about the trip: who you went with, the vibe, ' +
                'the one thing you’ll remember.',
