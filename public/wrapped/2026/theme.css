@@ -1,0 +1,58 @@
+/*
+  2026 Wrapped — year theme
+  ─────────────────────────────────────────────────────────────────────
+  Overrides the --w-* tokens from /wrapped/wrapped.css. Each year gets
+  its own file, so changing this never affects past years. Add one-off
+  flourishes at the bottom.
+
+  2026 palette: "Dusk" — teal, violet, coral.
+*/
+
+/* Dark (default) */
+:root {
+  --w-accent:    #3cc9b4;
+  --w-accent-2:  #ff8a65;
+  --w-accent-3:  #9b7bff;
+  --w-on-accent: #0f1117;
+  --w-glow-1:    rgba(60, 201, 180, 0.28);
+  --w-glow-2:    rgba(255, 138, 101, 0.22);
+}
+
+/* Light, via OS preference (no manual override) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --w-accent:    #0f8a78;
+    --w-accent-2:  #d9572e;
+    --w-accent-3:  #6a4be0;
+    --w-on-accent: #ffffff;
+    --w-glow-1:    rgba(15, 138, 120, 0.18);
+    --w-glow-2:    rgba(217, 87, 46, 0.14);
+  }
+}
+
+/* Light, manual override */
+[data-theme="light"] {
+  --w-accent:    #0f8a78;
+  --w-accent-2:  #d9572e;
+  --w-accent-3:  #6a4be0;
+  --w-on-accent: #ffffff;
+  --w-glow-1:    rgba(15, 138, 120, 0.18);
+  --w-glow-2:    rgba(217, 87, 46, 0.14);
+}
+
+/* ── 2026 flourishes ─────────────────────────────────────────────── */
+
+/* Slowly drifting gradient on the big year. */
+.w-hero-year {
+  background-size: 200% 100%;
+  animation: w2026-drift 12s ease-in-out infinite alternate;
+}
+
+@keyframes w2026-drift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-hero-year { animation: none; }
+}

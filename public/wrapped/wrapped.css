@@ -1,0 +1,911 @@
+/*
+  Wrapped — shared styles (layered on top of /style.css)
+  ─────────────────────────────────────────────────────────────────────
+  Each year overrides the --w-* tokens below in its own theme.css, and
+  can add one-off flourishes there too. Page-level text and background
+  colours come from the site tokens in /style.css, so light/dark mode
+  works automatically.
+*/
+
+:root {
+  --w-accent:      var(--accent-blue);
+  --w-accent-2:    var(--accent-orange);
+  --w-accent-3:    #b36ad9;
+  --w-on-accent:   #0f1117;
+  --w-glow-1:      rgba(74, 144, 217, 0.30);
+  --w-glow-2:      rgba(212, 132, 62, 0.22);
+  --w-gradient:    linear-gradient(120deg, var(--w-accent) 0%, var(--w-accent-3) 50%, var(--w-accent-2) 100%);
+  --w-radius:      18px;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────── */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html.w-lb-open { overflow: hidden; }
+
+body.w-page { padding-top: 1.25rem; }
+
+body.w-page main {
+  max-width: 1080px;
+  padding-top: 0;
+  gap: 0;
+  align-items: stretch;
+}
+
+body.w-page footer { max-width: 1080px; }
+
+#wrapped, #wrapped-archive { width: 100%; }
+
+.w-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.w-topnav {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 3.5rem; /* clear the fixed theme toggle */
+}
+
+.w-topnav a,
+.w-outro-links a {
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.w-topnav a:hover,
+.w-outro-links a:hover { color: var(--w-accent); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.w-noscript {
+  padding: 4rem 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────── */
+
+.w-hero {
+  position: relative;
+  min-height: min(86vh, 860px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 4rem 0 3rem;
+  isolation: isolate;
+}
+
+/* Soft colour wash behind the year; colours come from the theme. */
+.w-hero::before {
+  content: '';
+  position: absolute;
+  inset: 8% -10% 12%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 50% at 30% 40%, var(--w-glow-1), transparent 70%),
+    radial-gradient(40% 50% at 70% 60%, var(--w-glow-2), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.w-hero-kicker,
+.w-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--w-accent);
+}
+
+.w-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+.w-hero-year {
+  font-size: clamp(6rem, 26vw, 15rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  background: var(--w-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.06em 0.04em 0; /* keep gradient clipping off the glyph edges */
+}
+
+.w-hero-name {
+  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+  margin-top: 0.5rem;
+}
+
+.w-hero-tagline {
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+
+.w-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.w-jump a {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.w-jump a:hover {
+  border-color: var(--w-accent);
+  color: var(--w-accent);
+  transform: translateY(-2px);
+}
+
+.w-updated {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.w-intro {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────── */
+
+.w-section {
+  padding: clamp(4rem, 10vw, 7rem) 0 0;
+  scroll-margin-top: 1rem;
+}
+
+.w-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+.w-section-head h2 {
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--text-heading);
+}
+
+.w-count {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ── Life updates: highlight cards ──────────────────────────────────── */
+
+.w-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .w-card--wide { grid-column: span 2; }
+}
+
+.w-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--w-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.w-card:hover {
+  border-color: var(--w-accent);
+  transform: translateY(-3px);
+}
+
+.w-card--wide {
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--w-gradient) border-box;
+  border: 1px solid transparent;
+}
+
+.w-card-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.w-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  flex: 1;
+}
+
+.w-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.w-card-icon { font-size: 1.9rem; line-height: 1; }
+
+.w-card-month {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.w-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+}
+
+.w-card--wide .w-card-title { font-size: clamp(1.35rem, 3vw, 1.75rem); }
+
+.w-card-note {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.w-card-link {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--w-accent);
+  text-decoration: none;
+}
+
+.w-card-link:hover { text-decoration: underline; }
+
+/* ── Trips ──────────────────────────────────────────────────────────── */
+
+.w-trips {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 8vw, 5rem);
+}
+
+.w-trip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .w-trip {
+    grid-template-columns: 5fr 7fr;
+    gap: 3rem;
+  }
+  .w-trip:nth-child(even) .w-trip-text { order: 2; }
+  .w-trip--no-photos { grid-template-columns: minmax(0, 40rem); }
+}
+
+.w-trip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.w-trip-index {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--w-accent-2);
+}
+
+.w-trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.w-trip-dates { color: var(--w-accent); }
+
+.w-trip-title {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+.w-trip-summary { font-size: 1rem; }
+
+.w-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.w-chips li {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+/* Gallery: layout adapts to the number of photos (1–6). */
+.w-gallery {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.w-gallery li { aspect-ratio: 1; min-width: 0; }
+
+.w-gallery--1 { grid-template-columns: 1fr; }
+.w-gallery--1 li { aspect-ratio: 4 / 3; }
+
+.w-gallery--2 { grid-template-columns: repeat(2, 1fr); }
+.w-gallery--2 li { aspect-ratio: 4 / 5; }
+
+.w-gallery--4 { grid-template-columns: repeat(2, 1fr); }
+.w-gallery--4 li { aspect-ratio: 4 / 3; }
+
+/* 3 and 6: one large photo top-left. */
+.w-gallery--3 li:first-child,
+.w-gallery--6 li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+/* 5: two across, then three across. */
+.w-gallery--5 { grid-template-columns: repeat(6, 1fr); }
+.w-gallery--5 li { grid-column: span 2; }
+.w-gallery--5 li:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 4 / 3; }
+
+.w-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+  cursor: zoom-in;
+}
+
+.w-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.w-thumb:hover img { transform: scale(1.04); }
+
+/* ── Games ──────────────────────────────────────────────────────────── */
+
+/* Year strip: twelve month columns with completed games stacked. */
+.w-yearstrip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(54px, 1fr));
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem 0.75rem;
+  margin: 0 -0.25rem 3rem;
+  scrollbar-width: thin;
+}
+
+.w-yearstrip-month {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: 7rem;
+}
+
+.w-yearstrip-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.w-yearstrip-label {
+  border-top: 2px solid var(--w-accent);
+  padding-top: 0.4rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+}
+
+.w-yearstrip-month.is-empty .w-yearstrip-label {
+  border-top-color: var(--border);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Covers */
+.w-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card-hover);
+  flex-shrink: 0;
+}
+
+.w-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.w-cover--tile {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6rem;
+  background: var(--w-gradient);
+  color: var(--w-on-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.15;
+}
+
+.w-cover--mini {
+  width: 100%;
+  max-width: 64px;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+.w-cover--mini.w-cover--tile {
+  padding: 0.3rem;
+  font-size: 0.5rem;
+}
+
+.w-cover--mini.is-favorite {
+  outline: 2px solid var(--w-accent-2);
+  outline-offset: 2px;
+}
+
+/* Sequence: month label + that month's games */
+.w-sequence {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.w-seq-month {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 720px) {
+  .w-seq-month {
+    grid-template-columns: 10rem 1fr;
+    gap: 2rem;
+  }
+}
+
+.w-seq-label,
+.w-also-heading {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--w-accent);
+  padding-top: 0.35rem;
+}
+
+.w-seq-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.85rem;
+}
+
+.w-also {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.w-also .w-also-heading { color: var(--text-muted); }
+
+.w-game {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--w-radius);
+}
+
+.w-game.is-favorite {
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--w-gradient) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 32px var(--w-glow-2);
+}
+
+.w-game-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.w-goty-badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--w-gradient);
+  color: var(--w-on-accent);
+}
+
+.w-game-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+}
+
+.w-game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.w-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.w-status--finished { color: var(--w-accent); }
+.w-status--complete { color: var(--w-accent-2); }
+.w-status--played   { color: var(--text-muted); }
+.w-status--dropped  { color: var(--text-muted); opacity: 0.75; text-decoration: line-through; }
+
+.w-game-take {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Stars: a muted row of five with a coloured row clipped on top. */
+.w-stars {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.w-stars-base { color: var(--border); color: color-mix(in srgb, var(--text-muted) 35%, transparent); }
+
+.w-stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--w-accent-2);
+}
+
+.w-stars-fill--0  { width: 0%; }
+.w-stars-fill--1  { width: 10%; }
+.w-stars-fill--2  { width: 20%; }
+.w-stars-fill--3  { width: 30%; }
+.w-stars-fill--4  { width: 40%; }
+.w-stars-fill--5  { width: 50%; }
+.w-stars-fill--6  { width: 60%; }
+.w-stars-fill--7  { width: 70%; }
+.w-stars-fill--8  { width: 80%; }
+.w-stars-fill--9  { width: 90%; }
+.w-stars-fill--10 { width: 100%; }
+
+/* ── Outro ──────────────────────────────────────────────────────────── */
+
+.w-outro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: clamp(5rem, 12vw, 8rem) 0 2rem;
+}
+
+.w-outro-year {
+  font-size: clamp(4rem, 16vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--w-accent);
+}
+
+.w-outro-text {
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  font-weight: 600;
+  color: var(--text-heading);
+  max-width: 32rem;
+}
+
+.w-outro-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Lightbox ───────────────────────────────────────────────────────── */
+
+.w-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: #f0f0f6;
+}
+
+.w-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.w-lightbox::backdrop {
+  background: rgba(6, 8, 12, 0.92);
+}
+
+.w-lb-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+.w-lb-img {
+  display: block;
+  max-width: min(92vw, 1600px);
+  max-height: 80vh;
+  max-height: 80dvh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.w-lb-caption {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.w-lb-counter {
+  font-size: 0.75rem;
+  color: rgba(240, 240, 246, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.w-lb-btn {
+  position: fixed;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(22, 27, 39, 0.8);
+  color: #f0f0f6;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.w-lb-btn:hover { border-color: var(--w-accent); background: rgba(28, 34, 54, 0.95); }
+.w-lb-btn[hidden] { display: none; }
+
+.w-lb-close { top: 1rem; right: 1rem; }
+.w-lb-prev  { left: 1rem;  top: 50%; transform: translateY(-50%); }
+.w-lb-next  { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 600px) {
+  .w-lb-prev, .w-lb-next { top: auto; bottom: 1rem; transform: none; }
+}
+
+/* ── Archive ────────────────────────────────────────────────────────── */
+
+.w-archive-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: clamp(4rem, 12vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.w-archive-head h1 {
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 800;
+  font-variant-caps: normal;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: var(--w-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.05em;
+}
+
+.w-archive {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.w-archive-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "year title"
+    "year tagline"
+    "year status";
+  align-items: center;
+  column-gap: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--w-radius);
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--w-gradient) border-box;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.w-archive-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 36px var(--w-glow-1);
+}
+
+.w-archive-year {
+  grid-area: year;
+  font-size: clamp(2.75rem, 10vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  background: var(--w-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.05em;
+}
+
+.w-archive-title   { grid-area: title; font-size: 1.25rem; font-weight: 700; color: var(--text-heading); }
+.w-archive-tagline { grid-area: tagline; font-size: 0.95rem; color: var(--text-muted); }
+.w-archive-status  {
+  grid-area: status;
+  justify-self: start;
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--w-accent);
+}
+
+/* ── Scroll reveal (only when JS opted in and motion is allowed) ────── */
+
+.w-motion .w-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.w-motion .w-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Narrow screens ─────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .w-hero { min-height: 72vh; }
+  .w-game { grid-template-columns: 68px 1fr; }
+  .w-seq-games { grid-template-columns: 1fr; }
+}

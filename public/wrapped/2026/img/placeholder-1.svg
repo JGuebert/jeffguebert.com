@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#s)"/>
+  <circle cx="410" cy="420" r="110" fill="#e76f51" opacity="0.85"/>
+  <path d="M0 640 L220 420 L400 600 L620 360 L860 620 L1020 480 L1200 600 V900 H0Z" fill="#264653"/>
+  <path d="M0 760 L300 600 L560 740 L820 620 L1200 780 V900 H0Z" fill="#1d3557" opacity="0.9"/>
+  <text x="600" y="840" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#ffffff" opacity="0.7" letter-spacing="6">PLACEHOLDER 1</text>
+</svg>

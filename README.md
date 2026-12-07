@@ -11,6 +11,33 @@ The site is a static-assets-only [Cloudflare Worker](https://developers.cloudfla
 - [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) deploys to production on every push to `master`. Other branches and pull requests get a preview URL.
 - Preview locally with `npx wrangler dev`.
 
+## Wrapped (year in review)
+
+`/wrapped/` is an archive of yearly pages; `/wrapped/<year>/` is one year. Each year is rendered in the browser from a data file by a shared script, so there's no build step.
+
+```
+public/wrapped/
+  index.html        archive page
+  years.js          archive entries, one per year
+  wrapped.js        shared renderer (hero, life updates, trips, games, lightbox)
+  wrapped.css       shared styles; colour tokens are --w-*
+  2026/
+    index.html      page shell (meta tags, loads the files below)
+    data.js         ← the content: edit this to update the page
+    theme.css       this year's palette and one-off flourishes
+    img/            this year's photos and game covers
+```
+
+**Updating a year:** edit `public/wrapped/<year>/data.js`. Field docs are in the comments at the top of each section. Bump `updated:` when you do.
+
+**Adding photos:** prepare them with the script; it resizes them to WebP, rotates them upright, and strips EXIF/GPS metadata. Then paste the lines it prints into the trip's `photos` array and write alt text.
+
+```bash
+scripts/prep-photos.sh 2026 japan ~/Pictures/japan/*.jpg
+```
+
+**Starting a new year:** copy `public/wrapped/2026/` to `public/wrapped/2027/`, replace `2026` in its `index.html`, clear out `data.js`, delete the old images, pick a new palette in `theme.css`, and add an entry to `years.js`.
+
 ## Font
 
 [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans)
