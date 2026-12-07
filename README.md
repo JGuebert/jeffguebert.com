@@ -19,7 +19,7 @@ The site is a static-assets-only [Cloudflare Worker](https://developers.cloudfla
 public/wrapped/
   index.html        archive page
   years.js          archive entries, one per year
-  wrapped.js        shared renderer (hero, life updates, trips, games, lightbox)
+  wrapped.js        shared renderer (hero, life updates, trips, collections, lightbox)
   wrapped.css       shared styles; colour tokens are --w-*
   2026/
     index.html      page shell (meta tags, loads the files below)
@@ -29,6 +29,8 @@ public/wrapped/
 ```
 
 **Updating a year:** edit `public/wrapped/<year>/data.js`. Field docs are in the comments at the top of each section. Bump `updated:` when you do.
+
+**Sections:** life updates and trips are built in. Everything else (games, books, or anything new like films or concerts) is a *collection*: a list of things you finished, shown by month with optional cover, rating, status and note. To add a new kind, add a list to `data.js` and its key to `sections`; optionally describe it under `collections` (heading, noun, cover shape…). No code changes needed. The settings are documented in the comments in `data.js`.
 
 **Adding photos:** prepare them with the script; it resizes them to WebP, rotates them upright, and strips EXIF/GPS metadata. Then paste the lines it prints into the trip's `photos` array and write alt text.
 

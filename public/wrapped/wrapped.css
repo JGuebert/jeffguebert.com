@@ -177,7 +177,7 @@ body.w-page main {
 
 /* Shared card surface (homepage link cards) */
 .w-card,
-.w-game,
+.w-item,
 .w-archive-link {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -377,9 +377,9 @@ body.w-page main {
   object-fit: cover;
 }
 
-/* ── Games ──────────────────────────────────────────────────────────── */
+/* ── Collections (games, books, …) ─────────────────────────────────── */
 
-/* Year strip: twelve months with each completed game in its column. */
+/* Year strip: twelve months with each dated item in its column. */
 .w-yearstrip {
   list-style: none;
   display: grid;
@@ -436,6 +436,9 @@ body.w-page main {
   object-fit: cover;
 }
 
+.w-cover--book   { aspect-ratio: 2 / 3; }
+.w-cover--square { aspect-ratio: 1; }
+
 /* No cover image: the title on a plain tile */
 .w-cover--tile {
   display: flex;
@@ -465,7 +468,7 @@ body.w-page main {
   outline-offset: 1px;
 }
 
-/* Sequence: month label beside a ruled column of that month's games */
+/* Sequence: month label beside a ruled column of that month's items */
 .w-sequence {
   list-style: none;
   display: flex;
@@ -488,7 +491,7 @@ body.w-page main {
 
 .w-also .w-seq-label { color: var(--text-muted); }
 
-.w-seq-games {
+.w-seq-items {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 0.75rem;
@@ -496,7 +499,7 @@ body.w-page main {
   border-left: 2px solid var(--border);
 }
 
-.w-game {
+.w-item {
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 0.875rem;
@@ -504,23 +507,23 @@ body.w-page main {
   padding: 0.75rem;
 }
 
-.w-game.is-favorite { border-color: var(--w-accent-2); }
+.w-item.is-favorite { border-color: var(--w-accent-2); }
 
-.w-game-body {
+.w-item-body {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   min-width: 0;
 }
 
-.w-game-title {
+.w-item-title {
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text-heading);
 }
 
-.w-game-meta {
+.w-item-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -530,7 +533,7 @@ body.w-page main {
 }
 
 .w-status,
-.w-goty-badge {
+.w-fav-badge {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.05rem 0.5rem;
@@ -539,15 +542,16 @@ body.w-page main {
   color: var(--text-muted);
 }
 
-.w-status--complete { color: var(--w-accent); }
-.w-status--dropped  { text-decoration: line-through; }
+.w-status--accent { color: var(--w-accent); }
+.w-status--muted  { opacity: 0.7; }
+.w-status--struck { text-decoration: line-through; }
 
-.w-goty-badge {
+.w-fav-badge {
   border-color: var(--w-accent-2);
   color: var(--w-accent-2);
 }
 
-.w-game-take {
+.w-item-note {
   font-size: 0.85rem;
   line-height: 1.55;
   color: var(--text-muted);
@@ -751,6 +755,6 @@ body.w-page main {
 /* ── Narrow screens ─────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .w-seq-games { grid-template-columns: 1fr; }
+  .w-seq-items { grid-template-columns: 1fr; }
   .w-section-head { flex-direction: column; gap: 0.1rem; }
 }

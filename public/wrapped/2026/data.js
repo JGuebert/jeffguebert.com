@@ -25,12 +25,34 @@ window.WRAPPED = {
   updated: 'December 2026',
 
   // Section order for this year. Remove a key to hide that section.
-  // Available: 'updates', 'trips', 'games'
-  sections: ['updates', 'trips', 'games'],
+  // 'updates' and 'trips' are built in. Any other key is a *collection*
+  // (see below): add a list with that name to this file and put the key
+  // here. Keys must be simple lowercase words, e.g. 'films'.
+  sections: ['updates', 'trips', 'games', 'books'],
 
-  // Optional per-section headings. Defaults: 'Life updates', 'Trips',
-  // 'Video games'. Example:
-  // headings: { trips: 'Places I went' },
+  // Optional heading overrides, e.g. { trips: 'Places I went' }.
+  // Defaults: 'Life updates', 'Trips', and each collection's heading.
+  // headings: {},
+
+  // ── Collection settings ───────────────────────────────────────────
+  // 'games' and 'books' have built-in settings. A new collection works
+  // with none at all, but usually wants at least a heading and noun.
+  // Every setting is optional:
+  //   heading        section heading (default: the key, capitalised)
+  //   noun           ['film', 'films'], used in the count
+  //   verb           count wording: '12 films ___' (default 'finished')
+  //   otherLabel     heading for entries with no month (default 'Also')
+  //   favoriteLabel  badge on the entry marked favorite
+  //   cover          'portrait' (3:4) | 'book' (2:3) | 'square' (1:1)
+  //   strip          false to hide the 12-month strip
+  //   statuses       how to style status values:
+  //                  { '100%': 'accent', 'dnf': 'struck', 'paused': 'muted' }
+  //
+  // Example for a new collection:
+  // collections: {
+  //   films: { heading: 'Films', noun: ['film', 'films'], verb: 'watched',
+  //            favoriteLabel: 'Film of the year', otherLabel: 'Also watched' }
+  // },
 
   // ── Life updates (highlight cards) ────────────────────────────────
   // icon:  any emoji or short text (optional)
@@ -112,46 +134,50 @@ window.WRAPPED = {
     }
   ],
 
-  // ── Video games ───────────────────────────────────────────────────
-  // month:    month you completed it (1–12). Games are shown in this
-  //           order through the year. Leave out for games you played
-  //           but didn't finish; they're listed under "Also played".
-  // status:   'finished' | '100%' | 'played' | 'dropped'
-  // rating:   0–5 in steps of 0.5 (optional)
-  // take:     a sentence or two (optional)
-  // cover:    box art path (optional; a styled title tile is used if missing)
-  // favorite: true to mark your game of the year (optional, one per year)
+  // ── Collections: video games ──────────────────────────────────────
+  // Every collection takes the same entry fields, all optional but title:
+  // title:    name
+  // subtitle: secondary line: platform, author, director, artist…
+  // month:    month you finished it (1–12). Entries are shown in this
+  //           order through the year. Leave it out for things you didn't
+  //           finish; they're listed under the collection's otherLabel.
+  // status:   any short word: 'finished', '100%', 'played', 'dropped',
+  //           'dnf'… Styling comes from the collection's `statuses`.
+  // rating:   0–5 in steps of 0.5
+  // note:     a sentence or two
+  // cover:    image path (a plain title tile is used if missing)
+  // favorite: true for your pick of the year (one per collection)
   games: [
     {
       title: 'PLACEHOLDER Game One',
-      platform: 'PC',
+      subtitle: 'PC',
       month: 1,
       status: 'finished',
       rating: 4,
-      take: 'A short take: what worked, what didn’t.',
+      note: 'A short take: what worked, what didn’t.',
       cover: '/wrapped/2026/img/cover-1.svg'
     },
     {
       title: 'PLACEHOLDER Game Two',
-      platform: 'Switch 2',
+      subtitle: 'Switch 2',
       month: 3,
       status: '100%',
       rating: 5,
-      take: 'Why this one was the game of the year.',
+      note: 'Why this one was the game of the year.',
       cover: '/wrapped/2026/img/cover-2.svg',
       favorite: true
     },
     {
       title: 'PLACEHOLDER Game Three',
-      platform: 'PS5',
+      subtitle: 'PS5',
       month: 3,
       status: 'finished',
       rating: 3.5,
-      take: 'Two games in one month stack in the same row.'
+      note: 'Two games in one month stack in the same row.'
     },
     {
       title: 'PLACEHOLDER Game Four',
-      platform: 'Xbox',
+      subtitle: 'Xbox',
       month: 6,
       status: 'finished',
       rating: 4.5,
@@ -159,15 +185,15 @@ window.WRAPPED = {
     },
     {
       title: 'PLACEHOLDER Game Five',
-      platform: 'Steam Deck',
+      subtitle: 'Steam Deck',
       month: 9,
       status: 'finished',
       rating: 3,
-      take: 'A take is optional — so is a cover.'
+      note: 'A note is optional — so is a cover.'
     },
     {
       title: 'PLACEHOLDER Game Six',
-      platform: 'PC',
+      subtitle: 'PC',
       month: 11,
       status: 'finished',
       rating: 4,
@@ -175,15 +201,49 @@ window.WRAPPED = {
     },
     {
       title: 'PLACEHOLDER Still Playing',
-      platform: 'PC',
+      subtitle: 'PC',
       status: 'played',
-      take: 'No month: shows under “Also played”.'
+      note: 'No month: shows under “Also played”.'
     },
     {
       title: 'PLACEHOLDER Bounced Off',
-      platform: 'Switch 2',
+      subtitle: 'Switch 2',
       status: 'dropped',
       rating: 2
+    }
+  ],
+
+  // ── Collections: books ────────────────────────────────────────────
+  books: [
+    {
+      title: 'PLACEHOLDER Book One',
+      subtitle: 'Author Name',
+      month: 2,
+      status: 'finished',
+      rating: 4,
+      note: 'A sentence about the book.'
+    },
+    {
+      title: 'PLACEHOLDER Book Two',
+      subtitle: 'Author Name',
+      month: 7,
+      status: 'finished',
+      rating: 5,
+      favorite: true,
+      note: 'Why it was the best thing you read this year.'
+    },
+    {
+      title: 'PLACEHOLDER Book Three',
+      subtitle: 'Author Name',
+      month: 7,
+      status: 'finished',
+      rating: 3.5
+    },
+    {
+      title: 'PLACEHOLDER Abandoned Book',
+      subtitle: 'Author Name',
+      status: 'dnf',
+      note: 'Didn\u2019t finish: shows under \u201cAlso read\u201d.'
     }
   ],
 

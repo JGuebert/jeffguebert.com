@@ -16,21 +16,71 @@
                 'August', 'September', 'October', 'November', 'December'];
   var MON = MONTHS.map(function (m) { return m.slice(0, 3); });
 
-  var STATUS_LABEL = {
-    'finished': 'Finished',
-    '100%':     '100%',
-    'played':   'Played',
-    'dropped':  'Dropped'
+  /*
+    Collections: any list of things finished over the year (games, books,
+    films, albums…). Every key in a year's `sections` other than
+    'updates' and 'trips' is rendered as a collection. Settings come from
+    the preset below (if there is one), overridden by the year's
+    `collections[key]`. All settings are optional:
+
+      heading        section heading                      'Collection'
+      noun           [singular, plural] for the count     ['item', 'items']
+      verb           count wording, e.g. 'finished'       'finished'
+      otherLabel     heading for items with no month      'Also'
+      favoriteLabel  badge for the item marked favorite   'Favorite'
+      cover          'portrait' (3:4) | 'book' (2:3) | 'square'
+      strip          show the 12-month strip              true
+      statuses       { status: 'accent' | 'muted' | 'struck' }
+  */
+  var COLLECTION_DEFAULTS = {
+    heading: 'Collection',
+    noun: ['item', 'items'],
+    verb: 'finished',
+    otherLabel: 'Also',
+    favoriteLabel: 'Favorite',
+    cover: 'portrait',
+    strip: true,
+    statuses: { 'dropped': 'struck', 'abandoned': 'struck', 'dnf': 'struck' }
   };
 
-  var DEFAULT_HEADINGS = {
-    updates: 'Life updates',
-    trips:   'Trips',
-    games:   'Video games'
+  var COLLECTION_PRESETS = {
+    games: {
+      heading: 'Video games',
+      noun: ['game', 'games'],
+      verb: 'completed',
+      otherLabel: 'Also played',
+      favoriteLabel: 'Game of the year',
+      cover: 'portrait',
+      statuses: { '100%': 'accent', 'dropped': 'struck' }
+    },
+    books: {
+      heading: 'Books',
+      noun: ['book', 'books'],
+      verb: 'read',
+      otherLabel: 'Also read',
+      favoriteLabel: 'Book of the year',
+      cover: 'book',
+      statuses: { 'dnf': 'struck', 'abandoned': 'struck' }
+    }
   };
+
+  var BUILT_IN_HEADINGS = {
+    updates: 'Life updates',
+    trips:   'Trips'
+  };
+
+  function collectionConfig(key, data) {
+    var c = Object.assign({}, COLLECTION_DEFAULTS, COLLECTION_PRESETS[key],
+                          (data.collections || {})[key]);
+    if (!COLLECTION_PRESETS[key] && !((data.collections || {})[key] || {}).heading) {
+      c.heading = key.charAt(0).toUpperCase() + key.slice(1);
+    }
+    return c;
+  }
 
   function headingFor(key, data) {
-    return (data.headings || {})[key] || DEFAULT_HEADINGS[key];
+    return (data.headings || {})[key] || BUILT_IN_HEADINGS[key] ||
+           collectionConfig(key, data).heading;
   }
 
   // ── DOM helpers ────────────────────────────────────────────────────
@@ -54,12 +104,6 @@
   }
 
   function monthName(m) { return MONTHS[m - 1] || ''; }
-
-  // Fixed list of names the CSS knows (status colour classes).
-  function statusClass(s) {
-    return { 'finished': 'finished', '100%': 'complete',
-             'played': 'played', 'dropped': 'dropped' }[s] || 'played';
-  }
 
   // ── Section header ─────────────────────────────────────────────────
 
@@ -221,7 +265,7 @@
     return s;
   }
 
-  // ── Games ──────────────────────────────────────────────────────────
+  // ── Collections (games, books, …) ───────────────────────────────────
 
   function stars(rating) {
     if (rating == null || isNaN(rating)) return null;
@@ -236,102 +280,113 @@
     return append(wrap, base, fill);
   }
 
-  function cover(g, cls) {
-    var c = el('div', 'w-cover ' + (cls || ''));
-    if (g.cover) {
+  function cover(item, cfg, cls) {
+    var shape = { portrait: 1, book: 1, square: 1 }[cfg.cover] ? cfg.cover : 'portrait';
+    var c = el('div', 'w-cover w-cover--' + shape + (cls ? ' ' + cls : ''));
+    if (item.cover) {
       var img = el('img');
-      img.src = g.cover;
+      img.src = item.cover;
       img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
       c.appendChild(img);
     } else {
       c.classList.add('w-cover--tile');
-      c.appendChild(el('span', null, g.title));
+      c.appendChild(el('span', null, item.title));
     }
     c.setAttribute('aria-hidden', 'true');
     return c;
   }
 
-  function gameCard(g) {
-    var card = el('article', 'w-game' + (g.favorite ? ' is-favorite' : ''));
-    var body = el('div', 'w-game-body');
-    var meta = el('p', 'w-game-meta');
-    append(meta,
-      g.platform ? el('span', 'w-game-platform', g.platform) : null,
-      g.status ? el('span', 'w-status w-status--' + statusClass(g.status),
-                    STATUS_LABEL[g.status] || g.status) : null,
-      g.favorite ? el('span', 'w-goty-badge', 'Game of the year') : null);
-    append(body,
-      el('h4', 'w-game-title', g.title),
-      meta,
-      stars(g.rating),
-      g.take ? el('p', 'w-game-take', g.take) : null);
-    return append(card, cover(g), body);
+  function statusLabel(s) {
+    s = String(s);
+    return s.length <= 3 && /^[a-z]+$/.test(s) ? s.toUpperCase()
+         : s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  function renderGames(data) {
-    var games = data.games || [];
-    if (!games.length) return null;
+  function itemCard(item, cfg) {
+    var card = el('article', 'w-item' + (item.favorite ? ' is-favorite' : ''));
+    var body = el('div', 'w-item-body');
+    var meta = el('p', 'w-item-meta');
+    var look = item.status != null ? (cfg.statuses || {})[String(item.status).toLowerCase()] : null;
+    append(meta,
+      item.subtitle ? el('span', 'w-item-subtitle', item.subtitle) : null,
+      item.status ? el('span', 'w-status' + (look ? ' w-status--' + look : ''),
+                       statusLabel(item.status)) : null,
+      item.favorite ? el('span', 'w-fav-badge', cfg.favoriteLabel) : null);
+    append(body,
+      el('h4', 'w-item-title', item.title),
+      meta,
+      stars(item.rating),
+      item.note ? el('p', 'w-item-note', item.note) : null);
+    return append(card, cover(item, cfg), body);
+  }
 
-    var dated = games.filter(function (g) { return g.month >= 1 && g.month <= 12; })
-      .map(function (g, i) { return { g: g, i: i }; })
-      .sort(function (a, b) { return a.g.month - b.g.month || a.i - b.i; })
-      .map(function (x) { return x.g; });
-    var undated = games.filter(function (g) { return !(g.month >= 1 && g.month <= 12); });
+  function isMonth(m) { return m >= 1 && m <= 12; }
 
-    var count = plural(dated.length, 'game') + ' completed' +
-                (undated.length ? ' · ' + undated.length + ' more played' : '');
-    var s = section('games', data, count);
+  function renderCollection(key, data) {
+    var items = data[key] || [];
+    if (!items.length) return null;
+    var cfg = collectionConfig(key, data);
+    var noun = cfg.noun || COLLECTION_DEFAULTS.noun;
 
-    // Year strip: twelve months with each completed game in its column.
-    if (dated.length) {
+    // Items with a month, in month order (ties keep their data order).
+    var dated = items.map(function (it, i) { return { it: it, i: i }; })
+      .filter(function (x) { return isMonth(x.it.month); })
+      .sort(function (a, b) { return a.it.month - b.it.month || a.i - b.i; })
+      .map(function (x) { return x.it; });
+    var undated = items.filter(function (it) { return !isMonth(it.month); });
+
+    var count = (dated.length ? plural(dated.length, noun[0], noun[1]) + ' ' + cfg.verb : '') +
+                (dated.length && undated.length ? ' · ' : '') +
+                (undated.length ? (dated.length ? undated.length + ' more'
+                                                : plural(undated.length, noun[0], noun[1])) : '');
+    var s = section(key, data, count);
+    s.classList.add('w-collection');
+
+    // Year strip: twelve months with each dated item in its column.
+    if (cfg.strip && dated.length) {
       var strip = el('ol', 'w-yearstrip');
-      strip.setAttribute('aria-label', 'Games completed by month');
+      strip.setAttribute('aria-label', cfg.heading + ' by month');
       for (var m = 1; m <= 12; m++) {
-        var inMonth = dated.filter(function (g) { return g.month === m; });
+        var inMonth = dated.filter(function (it) { return it.month === m; });
         var col = el('li', 'w-yearstrip-month' + (inMonth.length ? '' : ' is-empty'));
         var stack = el('div', 'w-yearstrip-stack');
-        inMonth.forEach(function (g) {
-          var mini = cover(g, 'w-cover--mini' + (g.favorite ? ' is-favorite' : ''));
-          mini.removeAttribute('aria-hidden');
-          mini.setAttribute('title', g.title);
+        inMonth.forEach(function (it) {
+          var mini = cover(it, cfg, 'w-cover--mini' + (it.favorite ? ' is-favorite' : ''));
+          mini.setAttribute('title', it.title);
           stack.appendChild(mini);
         });
         var label = el('span', 'w-yearstrip-label', MON[m - 1]);
         if (inMonth.length) {
-          var sr = el('span', 'w-sr',
-            ': ' + inMonth.map(function (g) { return g.title; }).join(', '));
-          label.appendChild(sr);
+          label.appendChild(el('span', 'w-sr',
+            ': ' + inMonth.map(function (it) { return it.title; }).join(', ')));
         }
-        append(col, stack, label);
-        strip.appendChild(col);
+        strip.appendChild(append(col, stack, label));
       }
       s.appendChild(strip);
     }
 
-    // Sequence: months that have games, in order.
+    // Sequence: months that have items, in order.
     if (dated.length) {
       var seq = el('ol', 'w-sequence');
       var months = [];
-      dated.forEach(function (g) { if (months.indexOf(g.month) < 0) months.push(g.month); });
+      dated.forEach(function (it) { if (months.indexOf(it.month) < 0) months.push(it.month); });
       months.forEach(function (m) {
-        var li = el('li', 'w-seq-month');
-        var label = el('h3', 'w-seq-label', monthName(m));
-        var list = el('div', 'w-seq-games');
-        dated.filter(function (g) { return g.month === m; })
-             .forEach(function (g) { list.appendChild(gameCard(g)); });
-        seq.appendChild(append(li, label, list));
+        var list = el('div', 'w-seq-items');
+        dated.filter(function (it) { return it.month === m; })
+             .forEach(function (it) { list.appendChild(itemCard(it, cfg)); });
+        seq.appendChild(append(el('li', 'w-seq-month'),
+                               el('h3', 'w-seq-label', monthName(m)), list));
       });
       s.appendChild(seq);
     }
 
     if (undated.length) {
       var also = el('div', 'w-also');
-      also.appendChild(el('h3', 'w-seq-label', 'Also played'));
-      var list = el('div', 'w-seq-games');
-      undated.forEach(function (g) { list.appendChild(gameCard(g)); });
-      also.appendChild(list);
+      var list = el('div', 'w-seq-items');
+      undated.forEach(function (it) { list.appendChild(itemCard(it, cfg)); });
+      append(also, dated.length ? el('h3', 'w-seq-label', cfg.otherLabel) : null, list);
       s.appendChild(also);
     }
 
@@ -418,11 +473,15 @@
   function renderYear(root, data) {
     var renderers = {
       updates: renderUpdates,
-      trips: renderTrips,
-      games: renderGames
+      trips: renderTrips
     };
+    function render(key, lightbox) {
+      return renderers[key] ? renderers[key](data, lightbox) : renderCollection(key, data);
+    }
+    // Every listed key that has entries; anything other than the
+    // built-ins is a collection.
     var order = (data.sections || ['updates', 'trips', 'games']).filter(function (k) {
-      return renderers[k] && (data[k] || []).length;
+      return Array.isArray(data[k]) && data[k].length;
     });
 
     var lightbox = createLightbox();
@@ -432,7 +491,7 @@
     if (data.intro) root.appendChild(el('p', 'w-intro', data.intro));
 
     order.forEach(function (key) {
-      var s = renderers[key](data, lightbox);
+      var s = render(key, lightbox);
       if (s) root.appendChild(s);
     });
 
