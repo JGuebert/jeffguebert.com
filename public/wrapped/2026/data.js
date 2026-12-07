@@ -16,7 +16,7 @@ window.WRAPPED = {
   year: 2026,
 
   // ── Hero ──────────────────────────────────────────────────────────
-  title:   'My year, wrapped',
+  title:   '2026 Wrapped',
   tagline: 'PLACEHOLDER — a one-line summary of the year.',
   intro:   'PLACEHOLDER — a short paragraph setting the scene: what the year ' +
            'was about, what changed, what you’re proud of.',
@@ -28,12 +28,9 @@ window.WRAPPED = {
   // Available: 'updates', 'trips', 'games'
   sections: ['updates', 'trips', 'games'],
 
-  // Optional per-section headings (defaults are used if omitted).
-  headings: {
-    updates: { title: 'The big moments',  kicker: 'Life updates' },
-    trips:   { title: 'Places I went',    kicker: 'Trips' },
-    games:   { title: 'What I played',    kicker: 'Video games' }
-  },
+  // Optional per-section headings. Defaults: 'Life updates', 'Trips',
+  // 'Video games'. Example:
+  // headings: { trips: 'Places I went' },
 
   // ── Life updates (highlight cards) ────────────────────────────────
   // icon:  any emoji or short text (optional)

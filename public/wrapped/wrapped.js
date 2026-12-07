@@ -24,10 +24,14 @@
   };
 
   var DEFAULT_HEADINGS = {
-    updates: { title: 'The big moments', kicker: 'Life updates' },
-    trips:   { title: 'Places I went',   kicker: 'Trips' },
-    games:   { title: 'What I played',   kicker: 'Video games' }
+    updates: 'Life updates',
+    trips:   'Trips',
+    games:   'Video games'
   };
+
+  function headingFor(key, data) {
+    return (data.headings || {})[key] || DEFAULT_HEADINGS[key];
+  }
 
   // ── DOM helpers ────────────────────────────────────────────────────
 
@@ -60,14 +64,10 @@
   // ── Section header ─────────────────────────────────────────────────
 
   function sectionHead(key, data, count) {
-    var h = Object.assign({}, DEFAULT_HEADINGS[key], (data.headings || {})[key]);
-    var head = el('div', 'w-section-head w-reveal');
-    var h2 = el('h2', null, h.title);
+    var head = el('div', 'w-section-head');
+    var h2 = el('h2', 'w-section-heading', headingFor(key, data));
     h2.id = key + '-heading';
-    return append(head,
-      el('p', 'w-kicker', h.kicker),
-      h2,
-      count ? el('p', 'w-count', count) : null);
+    return append(head, h2, count ? el('span', 'w-count', count) : null);
   }
 
   function section(key, data, count) {
@@ -82,25 +82,20 @@
 
   function renderHero(data, order) {
     var hero = el('header', 'w-hero');
-    var h1 = el('h1', 'w-hero-title');
-    append(h1,
-      el('span', 'w-hero-year', String(data.year)),
-      el('span', 'w-hero-name', data.title || 'Wrapped'));
+    var h1 = el('h1', 'w-hero-title', data.title || (data.year + ' Wrapped'));
 
     var nav = null;
     if (order.length > 1) {
       nav = el('nav', 'w-jump');
       nav.setAttribute('aria-label', 'Sections');
       order.forEach(function (key) {
-        var h = Object.assign({}, DEFAULT_HEADINGS[key], (data.headings || {})[key]);
-        var a = el('a', null, h.kicker);
+        var a = el('a', null, headingFor(key, data));
         a.href = '#' + key;
         nav.appendChild(a);
       });
     }
 
     append(hero,
-      el('p', 'w-hero-kicker', 'Jeff Guebert'),
       h1,
       data.tagline ? el('p', 'w-hero-tagline', data.tagline) : null,
       nav,
@@ -117,7 +112,7 @@
     var grid = el('div', 'w-cards');
 
     items.forEach(function (u) {
-      var card = el('article', 'w-card w-reveal' + (u.size === 'wide' ? ' w-card--wide' : ''));
+      var card = el('article', 'w-card' + (u.size === 'wide' ? ' w-card--wide' : ''));
       if (u.photo && u.photo.src) {
         var img = el('img', 'w-card-photo');
         img.src = u.photo.src;
@@ -171,15 +166,15 @@
     var s = section('trips', data, count);
     var list = el('div', 'w-trips');
 
-    trips.forEach(function (t, ti) {
+    trips.forEach(function (t) {
       var photos = (t.photos || []).filter(function (p) { return p && p.src; });
-      var trip = el('article', 'w-trip w-reveal' + (photos.length ? '' : ' w-trip--no-photos'));
+      var trip = el('article', 'w-trip');
 
       var text = el('div', 'w-trip-text');
-      var meta = el('p', 'w-trip-meta');
-      append(meta,
-        t.dates ? el('span', 'w-trip-dates', t.dates) : null,
-        t.place ? el('span', 'w-trip-place', t.place) : null);
+      var header = el('div', 'w-trip-header');
+      append(header,
+        el('h3', 'w-trip-title', t.title),
+        t.dates ? el('span', 'w-trip-dates', t.dates) : null);
 
       var chips = null;
       if (t.activities && t.activities.length) {
@@ -189,9 +184,8 @@
       }
 
       append(text,
-        el('p', 'w-trip-index', String(ti + 1).padStart(2, '0')),
-        meta,
-        el('h3', 'w-trip-title', t.title),
+        header,
+        t.place ? el('p', 'w-trip-place', t.place) : null,
         t.summary ? el('p', 'w-trip-summary', t.summary) : null,
         chips);
       trip.appendChild(text);
@@ -260,15 +254,15 @@
   }
 
   function gameCard(g) {
-    var card = el('article', 'w-game w-reveal' + (g.favorite ? ' is-favorite' : ''));
+    var card = el('article', 'w-game' + (g.favorite ? ' is-favorite' : ''));
     var body = el('div', 'w-game-body');
     var meta = el('p', 'w-game-meta');
     append(meta,
       g.platform ? el('span', 'w-game-platform', g.platform) : null,
       g.status ? el('span', 'w-status w-status--' + statusClass(g.status),
-                    STATUS_LABEL[g.status] || g.status) : null);
+                    STATUS_LABEL[g.status] || g.status) : null,
+      g.favorite ? el('span', 'w-goty-badge', 'Game of the year') : null);
     append(body,
-      g.favorite ? el('p', 'w-goty-badge', 'Game of the year') : null,
       el('h4', 'w-game-title', g.title),
       meta,
       stars(g.rating),
@@ -292,7 +286,7 @@
 
     // Year strip: twelve months with each completed game in its column.
     if (dated.length) {
-      var strip = el('ol', 'w-yearstrip w-reveal');
+      var strip = el('ol', 'w-yearstrip');
       strip.setAttribute('aria-label', 'Games completed by month');
       for (var m = 1; m <= 12; m++) {
         var inMonth = dated.filter(function (g) { return g.month === m; });
@@ -323,7 +317,7 @@
       dated.forEach(function (g) { if (months.indexOf(g.month) < 0) months.push(g.month); });
       months.forEach(function (m) {
         var li = el('li', 'w-seq-month');
-        var label = el('h3', 'w-seq-label w-reveal', monthName(m));
+        var label = el('h3', 'w-seq-label', monthName(m));
         var list = el('div', 'w-seq-games');
         dated.filter(function (g) { return g.month === m; })
              .forEach(function (g) { list.appendChild(gameCard(g)); });
@@ -334,7 +328,7 @@
 
     if (undated.length) {
       var also = el('div', 'w-also');
-      also.appendChild(el('h3', 'w-also-heading w-reveal', 'Also played'));
+      also.appendChild(el('h3', 'w-seq-label', 'Also played'));
       var list = el('div', 'w-seq-games');
       undated.forEach(function (g) { list.appendChild(gameCard(g)); });
       also.appendChild(list);
@@ -419,23 +413,6 @@
     };
   }
 
-  // ── Scroll reveal ──────────────────────────────────────────────────
-
-  function setupReveal(root) {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('w-motion');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    root.querySelectorAll('.w-reveal').forEach(function (n) { io.observe(n); });
-  }
-
   // ── Year page ──────────────────────────────────────────────────────
 
   function renderYear(root, data) {
@@ -452,14 +429,14 @@
     root.textContent = '';
     root.appendChild(renderHero(data, order));
 
-    if (data.intro) root.appendChild(el('p', 'w-intro w-reveal', data.intro));
+    if (data.intro) root.appendChild(el('p', 'w-intro', data.intro));
 
     order.forEach(function (key) {
       var s = renderers[key](data, lightbox);
       if (s) root.appendChild(s);
     });
 
-    var outro = el('section', 'w-outro w-reveal');
+    var outro = el('section', 'w-outro');
     outro.setAttribute('aria-label', 'Closing');
     var links = el('p', 'w-outro-links');
     var all = el('a', null, 'All years');
@@ -468,12 +445,9 @@
     home.href = '/';
     append(links, all, home);
     append(outro,
-      el('p', 'w-outro-year', String(data.year)),
       data.outro ? el('p', 'w-outro-text', data.outro) : null,
       links);
     root.appendChild(outro);
-
-    setupReveal(root);
   }
 
   // ── Archive page ───────────────────────────────────────────────────
@@ -482,7 +456,7 @@
     root.textContent = '';
     var list = el('ol', 'w-archive');
     years.slice().sort(function (a, b) { return b.year - a.year; }).forEach(function (y) {
-      var li = el('li', 'w-archive-item w-reveal w-archive--' + y.year);
+      var li = el('li', 'w-archive-item');
       var a = el('a', 'w-archive-link');
       a.href = '/wrapped/' + y.year + '/';
       append(a,
@@ -494,7 +468,6 @@
       list.appendChild(li);
     });
     root.appendChild(list);
-    setupReveal(root);
   }
 
   // ── Boot ───────────────────────────────────────────────────────────

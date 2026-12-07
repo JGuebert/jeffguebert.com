@@ -7,7 +7,7 @@
 window.WRAPPED_YEARS = [
   {
     year: 2026,
-    title: 'My year, wrapped',
+    title: '2026 Wrapped',
     tagline: 'Trips, games, and the big moments.',
     status: 'In progress'
   }

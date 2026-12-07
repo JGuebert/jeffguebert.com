@@ -1,41 +1,38 @@
 /*
   Wrapped — shared styles (layered on top of /style.css)
   ─────────────────────────────────────────────────────────────────────
-  Each year overrides the --w-* tokens below in its own theme.css, and
-  can add one-off flourishes there too. Page-level text and background
-  colours come from the site tokens in /style.css, so light/dark mode
-  works automatically.
+  Follows the homepage and résumé: small-caps title, uppercase section
+  headings with a rule, cards from the homepage, pills from the résumé,
+  blue accent for titles and dates, orange for hover and highlights.
+
+  A year's theme.css may override the --w-* tokens below; by default
+  they are the site's own accents.
 */
 
 :root {
-  --w-accent:      var(--accent-blue);
-  --w-accent-2:    var(--accent-orange);
-  --w-accent-3:    #b36ad9;
-  --w-on-accent:   #0f1117;
-  --w-glow-1:      rgba(74, 144, 217, 0.30);
-  --w-glow-2:      rgba(212, 132, 62, 0.22);
-  --w-gradient:    linear-gradient(120deg, var(--w-accent) 0%, var(--w-accent-3) 50%, var(--w-accent-2) 100%);
-  --w-radius:      18px;
+  --w-accent:   var(--accent-blue);
+  --w-accent-2: var(--accent-orange);
+  --w-radius:   16px;
 }
 
 /* ── Layout ─────────────────────────────────────────────────────────── */
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html.w-lb-open { overflow: hidden; }
 
-body.w-page { padding-top: 1.25rem; }
-
 body.w-page main {
-  max-width: 1080px;
-  padding-top: 0;
+  max-width: 900px;
+  padding-top: 3rem;
   gap: 0;
   align-items: stretch;
 }
 
-body.w-page footer { max-width: 1080px; }
-
-#wrapped, #wrapped-archive { width: 100%; }
+#wrapped,
+#wrapped-archive {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
 
 .w-sr {
   position: absolute;
@@ -45,110 +42,64 @@ body.w-page footer { max-width: 1080px; }
   white-space: nowrap;
 }
 
+.w-hero + #wrapped-archive { margin-top: 2.5rem; }
+
+.w-noscript {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Back link (same as the résumé's) */
 .w-topnav {
   display: flex;
-  gap: 1.25rem;
-  padding-right: 3.5rem; /* clear the fixed theme toggle */
+  justify-content: center;
+  margin-bottom: 0.75rem;
 }
 
 .w-topnav a,
 .w-outro-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   font-size: 0.825rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: var(--text-muted);
   text-decoration: none;
+  letter-spacing: 0.02em;
   transition: color 150ms ease;
 }
 
 .w-topnav a:hover,
 .w-outro-links a:hover { color: var(--w-accent); }
 
-a:focus-visible,
-button:focus-visible {
+.w-page a:focus-visible,
+.w-page button:focus-visible {
   outline: 2px solid var(--w-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-.w-noscript {
-  padding: 4rem 0;
-  text-align: center;
-  color: var(--text-muted);
-}
-
-/* ── Hero ───────────────────────────────────────────────────────────── */
+/* ── Header ─────────────────────────────────────────────────────────── */
 
 .w-hero {
-  position: relative;
-  min-height: min(86vh, 860px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  gap: 1.25rem;
-  padding: 4rem 0 3rem;
-  isolation: isolate;
-}
-
-/* Soft colour wash behind the year; colours come from the theme. */
-.w-hero::before {
-  content: '';
-  position: absolute;
-  inset: 8% -10% 12%;
-  z-index: -1;
-  background:
-    radial-gradient(40% 50% at 30% 40%, var(--w-glow-1), transparent 70%),
-    radial-gradient(40% 50% at 70% 60%, var(--w-glow-2), transparent 70%);
-  filter: blur(20px);
-  pointer-events: none;
-}
-
-.w-hero-kicker,
-.w-kicker {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--w-accent);
+  gap: 0.375rem;
 }
 
 .w-hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-variant-caps: normal;
-  letter-spacing: normal;
-  line-height: 1;
-}
-
-.w-hero-year {
-  font-size: clamp(6rem, 26vw, 15rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  background: var(--w-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding: 0 0.06em 0.04em 0; /* keep gradient clipping off the glyph edges */
-}
-
-.w-hero-name {
-  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
-  font-weight: 700;
-  color: var(--text-heading);
-  letter-spacing: -0.01em;
-  margin-top: 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
 }
 
 .w-hero-tagline {
-  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-size: 1rem;
   color: var(--text-muted);
-  max-width: 34rem;
+  max-width: 36rem;
 }
 
+/* Section links: pills, like the résumé's skill tags */
 .w-jump {
   display: flex;
   flex-wrap: wrap;
@@ -157,65 +108,86 @@ button:focus-visible {
   margin-top: 0.75rem;
 }
 
-.w-jump a {
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+.w-jump a,
+.w-chips li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
   background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.825rem;
+  font-weight: 500;
   color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.w-jump a {
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
 .w-jump a:hover {
-  border-color: var(--w-accent);
+  border-color: var(--border-hover);
   color: var(--w-accent);
-  transform: translateY(-2px);
 }
 
 .w-updated {
+  margin-top: 0.5rem;
   font-size: 0.75rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
 }
 
 .w-intro {
-  max-width: 40rem;
-  margin: 0 auto;
-  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
-  line-height: 1.6;
+  font-size: 0.975rem;
+  line-height: 1.7;
   color: var(--text);
-  text-align: center;
 }
 
 /* ── Sections ───────────────────────────────────────────────────────── */
 
 .w-section {
-  padding: clamp(4rem, 10vw, 7rem) 0 0;
-  scroll-margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .w-section-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.w-section-head h2 {
-  font-size: clamp(2.25rem, 7vw, 4rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--text-heading);
+.w-section-heading {
+  font-size: 0.825rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .w-count {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.8rem;
   color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Shared card surface (homepage link cards) */
+.w-card,
+.w-game,
+.w-archive-link {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--w-radius);
+  box-shadow: var(--shadow);
+  transition:
+    background-color 200ms ease,
+    border-color     200ms ease,
+    box-shadow       200ms ease,
+    transform        150ms ease;
 }
 
 /* ── Life updates: highlight cards ──────────────────────────────────── */
@@ -223,49 +195,33 @@ button:focus-visible {
 .w-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   .w-card--wide { grid-column: span 2; }
 }
 
 .w-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--w-radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
-  transition: border-color 200ms ease, transform 200ms ease;
-}
-
-.w-card:hover {
-  border-color: var(--w-accent);
-  transform: translateY(-3px);
-}
-
-.w-card--wide {
-  background:
-    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-    var(--w-gradient) border-box;
-  border: 1px solid transparent;
 }
 
 .w-card-photo {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  display: block;
+  border-bottom: 1px solid var(--border);
 }
 
 .w-card-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.35rem 1.4rem 1.5rem;
-  flex: 1;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem 1.2rem;
 }
 
 .w-card-top {
@@ -273,165 +229,145 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
-.w-card-icon { font-size: 1.9rem; line-height: 1; }
+.w-card-icon { font-size: 1.5rem; line-height: 1; }
 
 .w-card-month {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .w-card-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--text-heading);
 }
 
-.w-card--wide .w-card-title { font-size: clamp(1.35rem, 3vw, 1.75rem); }
-
 .w-card-note {
-  font-size: 0.95rem;
-  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .w-card-link {
   margin-top: auto;
-  padding-top: 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 700;
+  padding-top: 0.375rem;
+  font-size: 0.825rem;
+  font-weight: 600;
   color: var(--w-accent);
   text-decoration: none;
+  transition: color 150ms ease;
 }
 
-.w-card-link:hover { text-decoration: underline; }
+.w-card-link:hover { color: var(--w-accent-2); }
 
 /* ── Trips ──────────────────────────────────────────────────────────── */
 
 .w-trips {
   display: flex;
   flex-direction: column;
-  gap: clamp(3rem, 8vw, 5rem);
+  gap: 2.25rem;
 }
 
 .w-trip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-@media (min-width: 820px) {
-  .w-trip {
-    grid-template-columns: 5fr 7fr;
-    gap: 3rem;
-  }
-  .w-trip:nth-child(even) .w-trip-text { order: 2; }
-  .w-trip--no-photos { grid-template-columns: minmax(0, 40rem); }
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
 }
 
 .w-trip-text {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.2rem;
 }
 
-.w-trip-index {
-  font-size: clamp(3rem, 8vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--w-accent-2);
-}
-
-.w-trip-meta {
+.w-trip-header {
   display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
   flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
-
-.w-trip-dates { color: var(--w-accent); }
 
 .w-trip-title {
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--text-heading);
 }
 
-.w-trip-summary { font-size: 1rem; }
+.w-trip-dates {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.w-trip-place {
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--w-accent);
+}
+
+.w-trip-summary {
+  margin-top: 0.375rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
 
 .w-chips {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.25rem;
-}
-
-.w-chips li {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
+  gap: 0.5rem;
+  margin-top: 0.625rem;
 }
 
 /* Gallery: layout adapts to the number of photos (1–6). */
 .w-gallery {
   list-style: none;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
   grid-template-columns: repeat(3, 1fr);
 }
 
 .w-gallery li { aspect-ratio: 1; min-width: 0; }
 
-.w-gallery--1 { grid-template-columns: 1fr; }
+.w-gallery--1 { grid-template-columns: minmax(0, 32rem); }
 .w-gallery--1 li { aspect-ratio: 4 / 3; }
 
 .w-gallery--2 { grid-template-columns: repeat(2, 1fr); }
-.w-gallery--2 li { aspect-ratio: 4 / 5; }
+.w-gallery--2 li { aspect-ratio: 4 / 3; }
 
-.w-gallery--4 { grid-template-columns: repeat(2, 1fr); }
-.w-gallery--4 li { aspect-ratio: 4 / 3; }
+.w-gallery--4 { grid-template-columns: repeat(4, 1fr); }
 
-/* 3 and 6: one large photo top-left. */
-.w-gallery--3 li:first-child,
-.w-gallery--6 li:first-child {
-  grid-column: span 2;
-  grid-row: span 2;
-  aspect-ratio: auto;
-}
-
-/* 5: two across, then three across. */
 .w-gallery--5 { grid-template-columns: repeat(6, 1fr); }
 .w-gallery--5 li { grid-column: span 2; }
-.w-gallery--5 li:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 4 / 3; }
+.w-gallery--5 li:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 3 / 2; }
+
+@media (max-width: 600px) {
+  .w-gallery--4 { grid-template-columns: repeat(2, 1fr); }
+}
 
 .w-thumb {
   display: block;
   width: 100%;
   height: 100%;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   background: var(--bg-card);
   cursor: zoom-in;
+  transition: border-color 200ms ease, transform 150ms ease;
+}
+
+.w-thumb:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
 }
 
 .w-thumb img {
@@ -439,22 +375,18 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 400ms ease;
 }
-
-.w-thumb:hover img { transform: scale(1.04); }
 
 /* ── Games ──────────────────────────────────────────────────────────── */
 
-/* Year strip: twelve month columns with completed games stacked. */
+/* Year strip: twelve months with each completed game in its column. */
 .w-yearstrip {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(12, minmax(54px, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(12, minmax(44px, 1fr));
+  gap: 0.375rem;
   overflow-x: auto;
-  padding: 0.25rem 0.25rem 0.75rem;
-  margin: 0 -0.25rem 3rem;
+  padding: 0.25rem 0.125rem 0.5rem;
   scrollbar-width: thin;
 }
 
@@ -462,23 +394,22 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 0.5rem;
-  min-height: 7rem;
+  gap: 0.375rem;
 }
 
 .w-yearstrip-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .w-yearstrip-label {
+  padding-top: 0.3rem;
   border-top: 2px solid var(--w-accent);
-  padding-top: 0.4rem;
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-heading);
 }
@@ -491,12 +422,11 @@ button:focus-visible {
 
 /* Covers */
 .w-cover {
-  position: relative;
   aspect-ratio: 3 / 4;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
+  border: 1px solid var(--border);
   background: var(--bg-card-hover);
-  flex-shrink: 0;
 }
 
 .w-cover img {
@@ -506,124 +436,87 @@ button:focus-visible {
   object-fit: cover;
 }
 
+/* No cover image: the title on a plain tile */
 .w-cover--tile {
   display: flex;
   align-items: flex-end;
-  padding: 0.6rem;
-  background: var(--w-gradient);
-  color: var(--w-on-accent);
-  font-weight: 800;
-  font-size: 0.8rem;
-  line-height: 1.15;
+  padding: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .w-cover--mini {
   width: 100%;
-  max-width: 64px;
+  max-width: 48px;
   margin: 0 auto;
-  border-radius: 6px;
-  box-shadow: var(--shadow);
+  border-radius: 5px;
 }
 
 .w-cover--mini.w-cover--tile {
-  padding: 0.3rem;
-  font-size: 0.5rem;
+  padding: 0.2rem;
+  font-size: 0.45rem;
 }
 
 .w-cover--mini.is-favorite {
   outline: 2px solid var(--w-accent-2);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
-/* Sequence: month label + that month's games */
+/* Sequence: month label beside a ruled column of that month's games */
 .w-sequence {
   list-style: none;
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
 }
 
-.w-seq-month {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--border);
-}
-
-@media (min-width: 720px) {
-  .w-seq-month {
-    grid-template-columns: 10rem 1fr;
-    gap: 2rem;
-  }
-}
-
-.w-seq-label,
-.w-also-heading {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--w-accent);
-  padding-top: 0.35rem;
-}
-
-.w-seq-games {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 0.85rem;
-}
-
+.w-seq-month,
 .w-also {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  gap: 0.75rem;
 }
 
-.w-also .w-also-heading { color: var(--text-muted); }
+.w-seq-label {
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--w-accent);
+}
+
+.w-also .w-seq-label { color: var(--text-muted); }
+
+.w-seq-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.75rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
 
 .w-game {
   display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 1rem;
+  grid-template-columns: 64px 1fr;
+  gap: 0.875rem;
   align-items: start;
-  padding: 0.9rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--w-radius);
+  padding: 0.75rem;
 }
 
-.w-game.is-favorite {
-  background:
-    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-    var(--w-gradient) border-box;
-  border: 2px solid transparent;
-  box-shadow: 0 8px 32px var(--w-glow-2);
-}
+.w-game.is-favorite { border-color: var(--w-accent-2); }
 
 .w-game-body {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
-.w-goty-badge {
-  align-self: flex-start;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--w-gradient);
-  color: var(--w-on-accent);
-}
-
 .w-game-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-heading);
 }
 
@@ -631,43 +524,46 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-.w-status {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.1rem 0.5rem;
+.w-status,
+.w-goty-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
   border-radius: 999px;
-  border: 1px solid currentColor;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
 }
 
-.w-status--finished { color: var(--w-accent); }
-.w-status--complete { color: var(--w-accent-2); }
-.w-status--played   { color: var(--text-muted); }
-.w-status--dropped  { color: var(--text-muted); opacity: 0.75; text-decoration: line-through; }
+.w-status--complete { color: var(--w-accent); }
+.w-status--dropped  { text-decoration: line-through; }
+
+.w-goty-badge {
+  border-color: var(--w-accent-2);
+  color: var(--w-accent-2);
+}
 
 .w-game-take {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
-/* Stars: a muted row of five with a coloured row clipped on top. */
+/* Stars: a muted row of five with an orange row clipped on top. */
 .w-stars {
   position: relative;
   display: inline-block;
   align-self: flex-start;
-  font-size: 1rem;
-  line-height: 1;
-  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
 }
 
-.w-stars-base { color: var(--border); color: color-mix(in srgb, var(--text-muted) 35%, transparent); }
+.w-stars-base { color: var(--border); color: color-mix(in srgb, var(--text-muted) 30%, transparent); }
 
 .w-stars-fill {
   position: absolute;
@@ -696,30 +592,19 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
-  padding: clamp(5rem, 12vw, 8rem) 0 2rem;
-}
-
-.w-outro-year {
-  font-size: clamp(4rem, 16vw, 9rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--w-accent);
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
 .w-outro-text {
-  font-size: clamp(1.15rem, 3vw, 1.5rem);
-  font-weight: 600;
-  color: var(--text-heading);
-  max-width: 32rem;
+  font-size: 0.975rem;
+  color: var(--text);
 }
 
 .w-outro-links {
   display: flex;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
+  gap: 1.25rem;
 }
 
 /* ── Lightbox ───────────────────────────────────────────────────────── */
@@ -742,9 +627,7 @@ button:focus-visible {
   place-items: center;
 }
 
-.w-lightbox::backdrop {
-  background: rgba(6, 8, 12, 0.92);
-}
+.w-lightbox::backdrop { background: rgba(10, 12, 18, 0.92); }
 
 .w-lb-figure {
   display: flex;
@@ -767,73 +650,57 @@ button:focus-visible {
   display: flex;
   gap: 1rem;
   align-items: baseline;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .w-lb-counter {
   font-size: 0.75rem;
-  color: rgba(240, 240, 246, 0.6);
+  color: #888898;
   font-variant-numeric: tabular-nums;
 }
 
+/* Matches the site's theme toggle */
 .w-lb-btn {
   position: fixed;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(22, 27, 39, 0.8);
-  color: #f0f0f6;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #1c2236;
+  color: #888898;
   font: inherit;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: border-color 200ms ease, color 200ms ease;
 }
 
-.w-lb-btn:hover { border-color: var(--w-accent); background: rgba(28, 34, 54, 0.95); }
+.w-lb-btn:hover {
+  border-color: rgba(74, 144, 217, 0.42);
+  color: var(--accent-blue);
+}
+
 .w-lb-btn[hidden] { display: none; }
 
-.w-lb-close { top: 1rem; right: 1rem; }
-.w-lb-prev  { left: 1rem;  top: 50%; transform: translateY(-50%); }
-.w-lb-next  { right: 1rem; top: 50%; transform: translateY(-50%); }
+.w-lb-close { top: 1.125rem; right: 1.125rem; }
+.w-lb-prev  { left: 1.125rem;  top: 50%; transform: translateY(-50%); }
+.w-lb-next  { right: 1.125rem; top: 50%; transform: translateY(-50%); }
 
 @media (max-width: 600px) {
-  .w-lb-prev, .w-lb-next { top: auto; bottom: 1rem; transform: none; }
+  .w-lb-prev, .w-lb-next { top: auto; bottom: 1.125rem; transform: none; }
 }
 
 /* ── Archive ────────────────────────────────────────────────────────── */
-
-.w-archive-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: clamp(4rem, 12vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
-}
-
-.w-archive-head h1 {
-  font-size: clamp(3rem, 12vw, 6rem);
-  font-weight: 800;
-  font-variant-caps: normal;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  background: var(--w-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.05em;
-}
 
 .w-archive {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 760px;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 620px;
   margin: 0 auto;
 }
 
@@ -845,67 +712,45 @@ button:focus-visible {
     "year tagline"
     "year status";
   align-items: center;
-  column-gap: clamp(1.25rem, 4vw, 2.5rem);
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border-radius: var(--w-radius);
-  background:
-    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-    var(--w-gradient) border-box;
-  border: 1px solid transparent;
-  box-shadow: var(--shadow);
+  column-gap: 1.25rem;
+  padding: 1.1rem 1.25rem;
   text-decoration: none;
   color: var(--text);
-  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .w-archive-link:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 36px var(--w-glow-1);
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
 }
 
 .w-archive-year {
   grid-area: year;
-  font-size: clamp(2.75rem, 10vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  background: var(--w-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.05em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--w-accent);
+  transition: color 200ms ease;
 }
 
-.w-archive-title   { grid-area: title; font-size: 1.25rem; font-weight: 700; color: var(--text-heading); }
-.w-archive-tagline { grid-area: tagline; font-size: 0.95rem; color: var(--text-muted); }
+.w-archive-link:hover .w-archive-year { color: var(--w-accent-2); }
+
+.w-archive-title   { grid-area: title; font-weight: 600; color: var(--text-heading); }
+.w-archive-tagline { grid-area: tagline; font-size: 0.875rem; color: var(--text-muted); }
 .w-archive-status  {
   grid-area: status;
   justify-self: start;
-  margin-top: 0.4rem;
-  font-size: 0.68rem;
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--w-accent);
-}
-
-/* ── Scroll reveal (only when JS opted in and motion is allowed) ────── */
-
-.w-motion .w-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.w-motion .w-reveal.is-in {
-  opacity: 1;
-  transform: none;
+  color: var(--text-muted);
 }
 
 /* ── Narrow screens ─────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .w-hero { min-height: 72vh; }
-  .w-game { grid-template-columns: 68px 1fr; }
   .w-seq-games { grid-template-columns: 1fr; }
+  .w-section-head { flex-direction: column; gap: 0.1rem; }
 }

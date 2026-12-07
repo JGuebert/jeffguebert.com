@@ -13,7 +13,7 @@ The site is a static-assets-only [Cloudflare Worker](https://developers.cloudfla
 
 ## Wrapped (year in review)
 
-`/wrapped/` is an archive of yearly pages; `/wrapped/<year>/` is one year. Each year is rendered in the browser from a data file by a shared script, so there's no build step.
+`/wrapped/` is an archive of yearly pages; `/wrapped/<year>/` is one year, styled to match the homepage and résumé. Each year is rendered in the browser from a data file by a shared script, so there's no build step.
 
 ```
 public/wrapped/
@@ -24,7 +24,7 @@ public/wrapped/
   2026/
     index.html      page shell (meta tags, loads the files below)
     data.js         ← the content: edit this to update the page
-    theme.css       this year's palette and one-off flourishes
+    theme.css       optional per-year overrides (2026 uses the site accents)
     img/            this year's photos and game covers
 ```
 
@@ -36,7 +36,7 @@ public/wrapped/
 scripts/prep-photos.sh 2026 japan ~/Pictures/japan/*.jpg
 ```
 
-**Starting a new year:** copy `public/wrapped/2026/` to `public/wrapped/2027/`, replace `2026` in its `index.html`, clear out `data.js`, delete the old images, pick a new palette in `theme.css`, and add an entry to `years.js`.
+**Starting a new year:** copy `public/wrapped/2026/` to `public/wrapped/2027/`, replace `2026` in its `index.html`, clear out `data.js`, delete the old images, and add an entry to `years.js`.
 
 ## Font
 
